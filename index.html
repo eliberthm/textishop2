@@ -1,0 +1,1769 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Textishop | Fábrica de Jeans en San Cristóbal - Detal y Mayor</title>
+    <meta name="description" content="Jeans de fabricación nacional en Táchira con horma perfecta y calidad de exportación. Compra al detal o surte tu negocio a precio directo de fábrica.">
+    
+    <!-- Google Fonts: Plus Jakarta Sans (Títulos modernos y limpios) & Inter (Lectura ultra legible) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        /* ==========================================================================
+           DESIGN TOKENS & PALETA CORPORATIVA TEXTISHOP EN TONOS PASTELES (SIN NEGRO)
+           ========================================================================== */
+        :root {
+            --brand-indigo: #3A5A40;       /* Verde Bosque Suave Corporativo (Reemplaza el negro para máxima legibilidad) */
+            --brand-indigo-light: #588157; /* Verde Salvia Medio para hovers */
+            --brand-copper: #F4D35E;       /* Amarillo Pastel Vibrante Textishop */
+            --brand-copper-hover: #E5C145;
+            --brand-green: #A3D977;        /* Verde Lima Pastel Textishop */
+            --brand-red: #F28482;          /* Rojo Coral Pastel Textishop */
+            --bg-canvas: #FFFDF7;          /* Crema Marfil / Amarillo Pastel Ultra Suave */
+            --bg-surface: #FFFFFF;         /* Blanco Puro para tarjetas */
+            --bg-subtle: #F4F9F1;          /* Verde Menta Pastel Muy Claro */
+            --bg-pastel-yellow: #FEF9E7;   /* Amarillo Pastel Suave */
+            --bg-pastel-green: #EDF7ED;    /* Verde Pastel Suave */
+            --bg-pastel-red: #FDEDEC;      /* Rojo Coral Pastel Suave */
+            --text-main: #3D405B;          /* Azul Pizarra Suave (Cero negro puro, lectura descansada) */
+            --text-muted: #6C757D;         /* Gris cálido suave */
+            --border-light: #EAE6D7;
+            --whatsapp-green: #25D366;
+            --whatsapp-hover: #1EBE5D;
+            --instagram-grad: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-canvas);
+            color: var(--text-main);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5, h6, .font-heading {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            letter-spacing: -0.02em;
+            color: var(--brand-indigo);
+        }
+
+        /* ==========================================================================
+           BOTONES THUMB-FRIENDLY (Mínimo 48px de alto para móvil)
+           ========================================================================== */
+        .btn-thumb {
+            min-height: 48px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            border-radius: 12px;
+            padding: 0.75rem 1.5rem;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            font-size: 0.95rem;
+        }
+
+        .btn-brand-primary {
+            background-color: var(--brand-green);
+            color: #264027;
+            border: 2px solid var(--brand-green);
+            font-weight: 700;
+        }
+
+        .btn-brand-primary:hover {
+            background-color: #93CC66;
+            border-color: #93CC66;
+            color: #1E331F;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(163, 217, 119, 0.45);
+        }
+
+        .btn-brand-outline {
+            background-color: var(--bg-pastel-yellow);
+            color: #5C4B12;
+            border: 2px solid var(--brand-copper);
+            font-weight: 700;
+        }
+
+        .btn-brand-outline:hover {
+            background-color: var(--brand-copper);
+            color: #3E3209;
+            transform: translateY(-2px);
+        }
+
+        .btn-whatsapp {
+            background-color: var(--whatsapp-green);
+            color: #FFFFFF;
+            border: none;
+            box-shadow: 0 4px 14px rgba(37, 211, 102, 0.28);
+        }
+
+        .btn-whatsapp:hover {
+            background-color: var(--whatsapp-hover);
+            color: #FFFFFF;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.38);
+        }
+
+        .btn-copper {
+            background-color: var(--brand-copper);
+            color: #4A3B09;
+            font-weight: 700;
+            border: none;
+        }
+
+        .btn-copper:hover {
+            background-color: var(--brand-copper-hover);
+            color: #362B06;
+            transform: translateY(-2px);
+        }
+
+        /* ==========================================================================
+           SECCIÓN 1: STICKY HEADER MINIMALISTA (SIN FUGAS)
+           ========================================================================== */
+        .sticky-header {
+            background-color: rgba(255, 253, 247, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-light);
+            padding: 0.65rem 0;
+            z-index: 1030;
+        }
+
+        /* ==========================================================================
+           SECCIÓN 2: HERO SECTION
+           ========================================================================== */
+        .hero-section {
+            padding: 2.5rem 0 3.5rem;
+            background: linear-gradient(135deg, var(--bg-pastel-yellow) 0%, var(--bg-canvas) 50%, var(--bg-pastel-green) 100%);
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: var(--bg-pastel-red);
+            color: #8C3B39;
+            border: 1px solid rgba(242, 132, 130, 0.55);
+            padding: 0.45rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero-carousel-wrapper {
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(58, 90, 64, 0.14);
+            position: relative;
+            background-color: var(--bg-pastel-green);
+            border: 3px solid #FFFFFF;
+        }
+
+        .hero-carousel-img {
+            width: 100%;
+            height: 540px;
+            object-fit: cover;
+            object-position: center 20%;
+        }
+
+        @media (max-width: 768px) {
+            .hero-carousel-img {
+                height: 400px;
+            }
+        }
+
+        .hero-caption-pill {
+            position: absolute;
+            bottom: 16px;
+            left: 16px;
+            right: 16px;
+            background: rgba(255, 253, 247, 0.92);
+            backdrop-filter: blur(8px);
+            color: var(--text-main);
+            border: 1px solid var(--border-light);
+            padding: 10px 16px;
+            border-radius: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+        }
+
+        /* ==========================================================================
+           SECCIÓN 3: BARRA DE CONFIANZA Y LOGÍSTICA
+           ========================================================================== */
+        .trust-bar {
+            background-color: var(--bg-surface);
+            border-top: 1px solid var(--border-light);
+            border-bottom: 1px solid var(--border-light);
+            padding: 1.75rem 0;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.85rem;
+        }
+
+        .trust-icon {
+            width: 44px;
+            height: 44px;
+            min-width: 44px;
+            border-radius: 12px;
+            background-color: var(--bg-pastel-green);
+            color: var(--brand-indigo);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        /* ==========================================================================
+           SECCIÓN 4: CATÁLOGO INTERACTIVO "STOCK REAL"
+           ========================================================================== */
+        .filter-scroll-container {
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            padding-bottom: 0.5rem;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        .filter-scroll-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .filter-pill {
+            min-height: 48px;
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            border: 1.5px solid var(--border-light);
+            background-color: var(--bg-surface);
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .filter-pill:hover {
+            border-color: var(--brand-green);
+            background-color: var(--bg-pastel-green);
+        }
+
+        .filter-pill.active {
+            background-color: var(--brand-green);
+            color: #264027;
+            border-color: var(--brand-green);
+            font-weight: 700;
+        }
+
+        .product-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 30px -10px rgba(58, 90, 64, 0.1);
+        }
+
+        .product-media-box {
+            position: relative;
+            background-color: var(--bg-pastel-yellow);
+            aspect-ratio: 4 / 5;
+            overflow: hidden;
+        }
+
+        .product-main-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            transition: transform 0.4s ease;
+        }
+
+        .product-card:hover .product-main-img {
+            transform: scale(1.03);
+        }
+
+        /* Miniaturas de galería (Frente, Espalda, Detalle) */
+        .gallery-thumbs {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            z-index: 2;
+        }
+
+        .thumb-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+            border: 2px solid #FFFFFF;
+            overflow: hidden;
+            padding: 0;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(61, 64, 91, 0.15);
+            opacity: 0.88;
+            transition: all 0.2s;
+        }
+
+        .thumb-btn.active, .thumb-btn:hover {
+            opacity: 1;
+            border-color: var(--brand-copper);
+            transform: scale(1.08);
+        }
+
+        .thumb-btn img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Botón Test de Horma */
+        .btn-horma-video {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: rgba(255, 253, 247, 0.94);
+            backdrop-filter: blur(6px);
+            color: var(--brand-indigo);
+            border: 1.5px solid var(--brand-copper);
+            border-radius: 50px;
+            padding: 8px 14px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            min-height: 40px;
+            transition: all 0.2s;
+            z-index: 2;
+            box-shadow: 0 4px 12px rgba(61, 64, 91, 0.12);
+        }
+
+        .btn-horma-video:hover {
+            background: var(--brand-copper);
+            color: #3E3209;
+        }
+
+        /* Etiqueta Urgencia Real (Rojo Coral Pastel) */
+        .urgency-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--bg-pastel-red);
+            color: #9E3B39;
+            border: 1px solid rgba(242, 132, 130, 0.6);
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 8px;
+        }
+
+        .pulse-dot {
+            width: 7px;
+            height: 7px;
+            background-color: var(--brand-red);
+            border-radius: 50%;
+            animation: pulseRed 1.5s infinite;
+        }
+
+        @keyframes pulseRed {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(242, 132, 130, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(242, 132, 130, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(242, 132, 130, 0); }
+        }
+
+        /* Selector de tallas Thumb-friendly */
+        .size-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 6px;
+        }
+
+        .size-btn {
+            min-height: 48px;
+            border: 1.5px solid var(--border-light);
+            background-color: #FFFFFF;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--text-main);
+            transition: all 0.15s ease;
+            cursor: pointer;
+        }
+
+        .size-btn:hover {
+            border-color: var(--brand-green);
+            background-color: var(--bg-pastel-green);
+        }
+
+        .size-btn.selected {
+            background-color: var(--brand-green);
+            color: #264027;
+            border-color: var(--brand-green);
+            box-shadow: 0 4px 10px rgba(163, 217, 119, 0.35);
+        }
+
+        .specs-box {
+            background-color: var(--bg-pastel-yellow);
+            border-radius: 12px;
+            padding: 10px 12px;
+            font-size: 0.82rem;
+            border: 1px solid var(--border-light);
+        }
+
+        /* ==========================================================================
+           SECCIÓN 5: ADN DE CONFECCIÓN
+           ========================================================================== */
+        .dna-collage-img {
+            border-radius: 18px;
+            object-fit: cover;
+            width: 100%;
+            box-shadow: 0 12px 24px rgba(58, 90, 64, 0.08);
+        }
+
+        /* ==========================================================================
+           SECCIÓN 6: ZONA MAYORISTA (FONDO VERDE SALVIA Y AMARILLO PASTEL)
+           ========================================================================== */
+        .wholesale-section {
+            background: linear-gradient(135deg, #E8F5E9 0%, #FFF9E6 55%, #FDECEA 100%);
+            color: var(--text-main);
+            border: 2px solid #E2ECE0;
+            border-radius: 26px;
+            padding: 3.5rem 2rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px -15px rgba(58, 90, 64, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .wholesale-section {
+                padding: 2.5rem 1.25rem;
+                border-radius: 18px;
+            }
+        }
+
+        .tier-card {
+            background: rgba(255, 255, 255, 0.82);
+            border: 1.5px solid #DCE7D9;
+            border-radius: 18px;
+            padding: 1.5rem;
+            height: 100%;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .tier-card:hover {
+            border-color: var(--brand-green);
+            transform: translateY(-3px);
+        }
+
+        .tier-card.featured {
+            background: #FFFFFF;
+            border: 2px solid var(--brand-copper);
+            box-shadow: 0 12px 24px rgba(244, 211, 94, 0.25);
+        }
+
+        .wholesale-form-card {
+            background-color: #FFFFFF;
+            color: var(--text-main);
+            border: 1.5px solid var(--border-light);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(58, 90, 64, 0.08);
+        }
+
+        /* ==========================================================================
+           SECCIÓN 7: PRUEBA SOCIAL (MOCKUP WHATSAPP + TESTIMONIOS)
+           ========================================================================== */
+        .wa-chat-mockup {
+            background-color: #F4F1EA;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid #E2DDD2;
+            box-shadow: 0 10px 25px rgba(58, 90, 64, 0.06);
+        }
+
+        .wa-chat-header {
+            background-color: #74B47C;
+            color: #FFFFFF;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .wa-bubble-in {
+            background-color: #FFFFFF;
+            color: var(--text-main);
+            padding: 10px 14px;
+            border-radius: 0 12px 12px 12px;
+            max-width: 85%;
+            font-size: 0.88rem;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+            margin-bottom: 10px;
+        }
+
+        .wa-bubble-out {
+            background-color: #E3F6D5;
+            color: var(--text-main);
+            padding: 10px 14px;
+            border-radius: 12px 0 12px 12px;
+            max-width: 85%;
+            margin-left: auto;
+            font-size: 0.88rem;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+            margin-bottom: 10px;
+        }
+
+        /* ==========================================================================
+           SECCIÓN 8: FAQ ACORDEÓN
+           ========================================================================== */
+        .accordion-button {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            color: var(--brand-indigo);
+            min-height: 56px;
+            background-color: #FFFFFF;
+        }
+
+        .accordion-button:not(.collapsed) {
+            background-color: var(--bg-pastel-green);
+            color: var(--brand-indigo);
+            box-shadow: none;
+        }
+
+        .accordion-button:focus {
+            box-shadow: none;
+            border-color: var(--border-light);
+        }
+
+        /* ==========================================================================
+           SECCIÓN 9: FOOTER PASTEL CORPORATIVO (SIN NEGRO)
+           ========================================================================== */
+        .footer-pastel {
+            background: linear-gradient(180deg, #F4F9F1 0%, #FEF9E7 100%);
+            color: var(--text-main);
+            border-top: 1px solid var(--border-light);
+        }
+
+        /* ==========================================================================
+           GLOBOS FLOTANTES (WHATSAPP + INSTAGRAM)
+           ========================================================================== */
+        .floating-social-dock {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 1050;
+            align-items: flex-end;
+        }
+
+        .float-btn {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FFFFFF;
+            font-size: 1.65rem;
+            box-shadow: 0 8px 20px rgba(58, 90, 64, 0.2);
+            transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-decoration: none;
+            position: relative;
+        }
+
+        .float-btn:hover {
+            transform: scale(1.1);
+            color: #FFFFFF;
+        }
+
+        .float-instagram {
+            background: var(--instagram-grad);
+        }
+
+        .float-whatsapp {
+            background-color: var(--whatsapp-green);
+        }
+
+        .float-tooltip {
+            position: absolute;
+            right: 68px;
+            background-color: var(--bg-surface);
+            color: var(--brand-indigo);
+            border: 1px solid var(--border-light);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 10px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+            box-shadow: 0 4px 12px rgba(58, 90, 64, 0.12);
+        }
+
+        .float-btn:hover .float-tooltip {
+            opacity: 1;
+        }
+
+        /* Simulación visual animada de "Test de Horma" en Modal */
+        .horma-stage {
+            position: relative;
+            border-radius: 14px;
+            overflow: hidden;
+            background: var(--bg-pastel-yellow);
+            aspect-ratio: 9 / 14;
+            max-height: 460px;
+            margin: 0 auto;
+        }
+        .horma-stage img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            animation: slowPanZoom 6s ease-in-out infinite alternate;
+        }
+        @keyframes slowPanZoom {
+            0% { transform: scale(1) translateY(0); }
+            100% { transform: scale(1.12) translateY(-12px); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================================================
+         SECCIÓN 1: ENCABEZADO MINIMALISTA (STICKY HEADER - SIN FUGAS)
+         ========================================================================== -->
+    <header class="sticky-header sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <!-- Logo Corporativo Oficial Textishop (Adaptado en tonos pasteles sin negro) -->
+            <a href="#" class="text-decoration-none d-flex align-items-center gap-2" aria-label="Textishop Inicio">
+                <svg width="205" height="48" viewBox="0 0 285 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Isotipo Hexagonal Cubo Textishop en Pastel -->
+                    <g transform="translate(2, 3)">
+                        <!-- Base Verde Bosque Pastel Suave (reemplaza negro) -->
+                        <path d="M31 2L56 16.5V45.5L31 60L6 45.5V16.5L31 2Z" fill="#4A6B53" stroke="#4A6B53" stroke-width="4" stroke-linejoin="round"/>
+                        <!-- Cara Superior Amarillo Pastel -->
+                        <path d="M31 9L49 19.5L31 30L13 19.5L31 9Z" fill="#FCE883"/>
+                        <path d="M31 9L38 13L20 23.5L13 19.5L31 9Z" fill="#F4D35E"/>
+                        <!-- Detalle Inferior Izquierdo Verde Lima Pastel -->
+                        <path d="M12 27.5C18 31 24 34.5 26.5 36.5C27.5 37.5 27.5 44 26.5 45.5C21 42.5 14 38.5 12 36.5C11 35 11 29 12 27.5Z" fill="#B5E48C"/>
+                        <path d="M12 27.5C15 29.2 18 31 19.5 32V41C16 39 13 37.2 12 36.5C11 35 11 29 12 27.5Z" fill="#99D98C"/>
+                        <!-- Detalle Inferior Derecho Rojo Coral Pastel -->
+                        <path d="M50 27.5C44 31 38 34.5 35.5 36.5C34.5 37.5 34.5 44 35.5 45.5C41 42.5 48 38.5 50 36.5C51 35 51 29 50 27.5Z" fill="#F4978E"/>
+                    </g>
+                    <!-- Tipografía Geométrica TeXTISHOP en Verde Bosque Suave -->
+                    <g fill="#3A5A40">
+                        <!-- T -->
+                        <path d="M74 22H94V27H86.8V47H81.2V27H74V22Z"/>
+                        <!-- e -->
+                        <path d="M105.5 27.5C111.5 27.5 115.5 31.5 115.5 37.2V39H100.8C101.4 41.6 103.5 43 106.5 43C108.8 43 110.6 42 111.8 40.5L115.2 43.5C113.2 46 110 47.4 106.2 47.4C99.8 47.4 95.3 43.1 95.3 37.4C95.3 31.6 99.7 27.5 105.5 27.5ZM100.9 35.3H110.1C109.6 32.9 107.9 31.6 105.5 31.6C103.1 31.6 101.4 33 100.9 35.3Z"/>
+                        <!-- X -->
+                        <path d="M118 22H124.5L130.5 30.8L136.5 22H143L133.8 34.3L143.5 47H137L130.5 37.8L124 47H117.5L127.2 34.3L118 22Z"/>
+                        <!-- T -->
+                        <path d="M144.5 22H164.5V27H157.3V47H151.7V27H144.5V22Z"/>
+                        <!-- I -->
+                        <path d="M167.5 22H173.2V47H167.5V22Z"/>
+                        <!-- S -->
+                        <path d="M187.5 21.6C192.2 21.6 195.8 23.6 197.6 26.8L193.1 29.6C191.9 27.5 190 26.5 187.4 26.5C184.7 26.5 183.1 27.6 183.1 29.2C183.1 31 184.8 31.7 188.6 32.6C194.2 33.9 198 35.8 198 40.3C198 44.8 193.9 47.5 187.7 47.5C182.1 47.5 178 45.1 176.2 41.4L180.8 38.6C182.1 41.2 184.5 42.6 187.8 42.6C190.8 42.6 192.4 41.5 192.4 39.8C192.4 38 190.7 37.3 186.8 36.4C181.4 35.1 177.5 33.2 177.5 28.9C177.5 24.4 181.6 21.6 187.5 21.6Z"/>
+                        <!-- H -->
+                        <path d="M201.5 22H207.2V31.8H217.8V22H223.5V47H217.8V36.8H207.2V47H201.5V22Z"/>
+                        <!-- O -->
+                        <path d="M239.5 21.6C247.1 21.6 252.5 27.1 252.5 34.5C252.5 41.9 247.1 47.4 239.5 47.4C231.9 47.4 226.5 41.9 226.5 34.5C226.5 27.1 231.9 21.6 239.5 21.6ZM239.5 26.7C235 26.7 232.2 30 232.2 34.5C232.2 39 235 42.3 239.5 42.3C244 42.3 246.8 39 246.8 34.5C246.8 30 244 26.7 239.5 26.7Z"/>
+                        <!-- P -->
+                        <path d="M256.5 22H266.5C272.5 22 276.5 25.4 276.5 30.6C276.5 35.8 272.5 39.2 266.5 39.2H262.2V47H256.5V22ZM262.2 26.9V34.3H266.2C269.1 34.3 270.8 32.9 270.8 30.6C270.8 28.3 269.1 26.9 266.2 26.9H262.2Z"/>
+                    </g>
+                </svg>
+            </a>
+
+            <!-- Único Botón de Acción Rápida a la derecha -->
+            <a href="#zona-mayorista" class="btn-thumb btn-brand-outline btn-sm px-3 px-md-4" onclick="trackEvent('Click_Header_Mayorista')">
+                <i class="bi bi-boxes"></i>
+                <span>Pedidos al Mayor</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- ==========================================================================
+         SECCIÓN 2: HERO SECTION (ABOVE THE FOLD)
+         ========================================================================== -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center g-4 g-lg-5">
+                <!-- Columna Izquierda: Copywriting de Alta Conversión -->
+                <div class="col-lg-6 order-2 order-lg-1">
+                    <div class="hero-badge">
+                        <span>🇻🇪 Fabricación Directa en Táchira</span>
+                        <span>•</span>
+                        <span>Envíos a toda Venezuela</span>
+                    </div>
+
+                    <h1 class="display-5 fw-bold mb-3" style="line-height: 1.15;">
+                        Jeans de Fabricación Nacional con Horma Perfecta y Calidad de Exportación.
+                    </h1>
+
+                    <p class="lead text-secondary mb-4" style="font-size: 1.08rem; line-height: 1.6;">
+                        Olvídate de telas que se estiran o pierden el color. Confeccionamos denim de alto gramaje con diseño colombiano y mano de obra tachirense. <strong>Compra por unidad o surte tu negocio a precio directo de fábrica.</strong>
+                    </p>
+
+                    <!-- Llamados a la Acción (CTA Duales) -->
+                    <div class="d-flex flex-column flex-sm-row gap-3 mb-4">
+                        <a href="#catalogo" class="btn-thumb btn-brand-primary flex-fill" onclick="trackEvent('CTA_Hero_Catalogo')">
+                            <span>👖 Ver Catálogo y Tallas (Detal)</span>
+                        </a>
+                        <a href="#zona-mayorista" class="btn-thumb btn-brand-outline flex-fill" onclick="trackEvent('CTA_Hero_Mayorista')">
+                            <span>📦 Cotizar Lote al Mayor (+6 pzas)</span>
+                        </a>
+                    </div>
+
+                    <!-- Micro-prueba de autoridad -->
+                    <div class="d-flex align-items-center gap-3 pt-2 text-muted small">
+                        <div class="d-flex">
+                            <span class="badge rounded-pill border border-white" style="background-color: var(--brand-green); color: #264027;">SC</span>
+                            <span class="badge rounded-pill border border-white ms-n2" style="background-color: var(--brand-copper); color: #4A3B09;">CCS</span>
+                            <span class="badge rounded-pill border border-white ms-n2" style="background-color: var(--brand-red); color: #FFFFFF;">MCBO</span>
+                        </div>
+                        <span><strong>+1.850 clientes y boutiques</strong> confían en nuestra confección en toda Venezuela.</span>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Carrusel Editorial (Modelos en San Cristóbal) -->
+                <div class="col-lg-6 order-1 order-lg-2">
+                    <div id="heroEditorialCarousel" class="carousel slide hero-carousel-wrapper" data-bs-ride="carousel" data-bs-interval="4500">
+                        <div class="carousel-inner">
+                            <!-- Slide 1: Jean Denim Levanta Cola Cuerpo Completo -->
+                            <div class="carousel-item active">
+                                <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=900&q=85" 
+                                     onerror="this.src='https://placehold.co/900x1100/E8F5E9/3A5A40?text=Jean+Denim+Dama'"
+                                     class="hero-carousel-img" alt="Modelo de cuerpo completo luciendo pantalón jean en tela denim Levanta Cola">
+                                <div class="hero-caption-pill">
+                                    <div>
+                                        <span class="badge me-1" style="background-color: var(--brand-copper); color: #4A3B09;">Top Ventas Dama</span>
+                                        <strong>Ref. Andes Push-Up 12oz</strong>
+                                    </div>
+                                    <span class="small text-muted">Tela Denim 12oz</span>
+                                </div>
+                            </div>
+                            <!-- Slide 2: Jean Denim Caballero Cuerpo Completo -->
+                            <div class="carousel-item">
+                                <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=900&q=85" 
+                                     onerror="this.src='https://placehold.co/900x1100/FFF9E6/3A5A40?text=Jean+Denim+Caballero'"
+                                     class="hero-carousel-img" alt="Modelo de cuerpo completo vistiendo pantalón jean en tela denim corte recto">
+                                <div class="hero-caption-pill">
+                                    <div>
+                                        <span class="badge me-1" style="background-color: var(--brand-green); color: #264027;">Línea Caballero</span>
+                                        <strong>Ref. Táchira Work & Casual</strong>
+                                    </div>
+                                    <span class="small text-muted">Denim 14oz Reforzado</span>
+                                </div>
+                            </div>
+                            <!-- Slide 3: Jean Denim Bota Ancha / Mom Cuerpo Completo -->
+                            <div class="carousel-item">
+                                <img src="https://images.unsplash.com/photo-1584370848010-d7fe6bc767ec?auto=format&fit=crop&w=900&q=85" 
+                                     onerror="this.src='https://placehold.co/900x1100/FDECEA/3A5A40?text=Jean+Denim+Wide+Leg'"
+                                     class="hero-carousel-img" alt="Pantalón jean en tela denim bota ancha y mom fit de cuerpo completo">
+                                <div class="hero-caption-pill">
+                                    <div>
+                                        <span class="badge me-1" style="background-color: var(--brand-red); color: #FFFFFF;">Nueva Colección</span>
+                                        <strong>Ref. Paramillo Wide Leg</strong>
+                                    </div>
+                                    <span class="small text-muted">Denim Rígido 13oz</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#heroEditorialCarousel" data-bs-slide="prev" aria-label="Anterior">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#heroEditorialCarousel" data-bs-slide="next" aria-label="Siguiente">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECCIÓN 3: BARRA DE CONFIANZA Y LOGÍSTICA (RESOLUCIÓN DE OBJECIONES)
+         ========================================================================== -->
+    <section class="trust-bar">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="trust-item">
+                        <div class="trust-icon" style="background-color: var(--bg-pastel-green); color: #3A5A40;"><i class="bi bi-truck"></i></div>
+                        <div>
+                            <h6 class="fw-bold mb-1">Envíos Seguros</h6>
+                            <p class="small text-muted mb-0">Cobro a destino a nivel nacional (Zoom, MRW, Tealca).</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="trust-item">
+                        <div class="trust-icon" style="background-color: var(--bg-pastel-yellow); color: #7A6008;"><i class="bi bi-geo-alt-fill"></i></div>
+                        <div>
+                            <h6 class="fw-bold mb-1">Delivery en San Cristóbal</h6>
+                            <p class="small text-muted mb-0">Entrega el mismo día o retiro directo en nuestra tienda/showroom.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="trust-item">
+                        <div class="trust-icon" style="background-color: var(--bg-pastel-red); color: #9E3B39;"><i class="bi bi-arrow-repeat"></i></div>
+                        <div>
+                            <h6 class="fw-bold mb-1">Garantía de Calce</h6>
+                            <p class="small text-muted mb-0">Si la talla no te queda, te la cambiamos sin complicaciones.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="trust-item">
+                        <div class="trust-icon" style="background-color: var(--bg-pastel-green); color: #3A5A40;"><i class="bi bi-wallet2"></i></div>
+                        <div>
+                            <h6 class="fw-bold mb-1">Pagos Flexibles</h6>
+                            <p class="small text-muted mb-0">Pago Móvil, Zelle, Binance (USDT), Transferencias y Pesos (COP).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECCIÓN 4: CATÁLOGO INTERACTIVO "STOCK REAL"
+         ========================================================================== -->
+    <section id="catalogo" class="py-5">
+        <div class="container">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-3">
+                <div>
+                    <span class="text-uppercase fw-bold small" style="color: #9E3B39; letter-spacing: 1.5px;">Inventario Actualizado en Tiempo Real</span>
+                    <h2 class="h1 fw-bold mb-1">Catálogo "Stock Real" Textishop</h2>
+                    <p class="text-muted mb-0">Selecciona tu modelo, verifica las medidas exactas y aparta directo por WhatsApp.</p>
+                </div>
+                <div class="small text-muted">
+                    <i class="bi bi-shield-check text-success"></i> Precios directos de planta (Detal)
+                </div>
+            </div>
+
+            <!-- Filtros Rápidos Thumb-Friendly -->
+            <div class="filter-scroll-container mb-4" role="tablist" aria-label="Filtros de catálogo">
+                <button class="filter-pill active" data-filter="todos">Todos</button>
+                <button class="filter-pill" data-filter="dama-levantacola">Damas Levanta Cola</button>
+                <button class="filter-pill" data-filter="dama-wide">Damas Bota Ancha / Mom</button>
+                <button class="filter-pill" data-filter="caballero-clasico">Caballeros Clásico / Recto</button>
+                <button class="filter-pill" data-filter="caballero-slim">Caballeros Stretch / Slim</button>
+            </div>
+
+            <!-- Grid de Tarjetas de Producto (Renderizado dinámico desde JS) -->
+            <div class="row g-4" id="catalogGrid">
+                <!-- Se inyecta vía JavaScript para permitir interacción completa -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECCIÓN 5: EL ADN DE NUESTRA CONFECCIÓN
+         ========================================================================== -->
+    <section class="py-5 bg-white border-top border-bottom">
+        <div class="container py-2">
+            <div class="row align-items-center g-5">
+                <!-- Collage Visual del Taller Textishop -->
+                <div class="col-lg-6">
+                    <div class="row g-3">
+                        <div class="col-7">
+                            <img src="https://images.unsplash.com/photo-1605518216938-7c31b7b14ad0?auto=format&fit=crop&w=700&q=80" 
+                                 onerror="this.src='https://placehold.co/600x750/E8F5E9/3A5A40?text=Taller+Confeccion+Tachira'"
+                                 class="dna-collage-img" style="height: 360px;" alt="Corte y confección de tela denim en taller">
+                        </div>
+                        <div class="col-5 d-flex flex-column gap-3">
+                            <img src="https://images.unsplash.com/photo-1582552938357-32b906df40cb?auto=format&fit=crop&w=500&q=80" 
+                                 onerror="this.src='https://placehold.co/500x350/FFF9E6/3A5A40?text=Costura+Reforzada'"
+                                 class="dna-collage-img" style="height: 172px;" alt="Detalle de costura triple reforzada en jean">
+                            <img src="https://images.unsplash.com/photo-1565084888279-aca607ecce0c?auto=format&fit=crop&w=500&q=80" 
+                                 onerror="this.src='https://placehold.co/500x350/FDECEA/3A5A40?text=Rollos+Denim+12oz'"
+                                 class="dna-collage-img" style="height: 172px;" alt="Rollos de tela denim de alto gramaje">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Argumentos Técnicos y Tradición Textil del Táchira -->
+                <div class="col-lg-6">
+                    <span class="text-uppercase fw-bold small" style="color: #7A6008; letter-spacing: 1.5px;">Ingeniería Textil Tachirense</span>
+                    <h2 class="h1 fw-bold mt-1 mb-3">El ADN de Nuestra Confección: Hechos para Durar Años, no Lavadas.</h2>
+                    <p class="text-muted mb-4">
+                        A diferencia de la ropa importada desechable con telas delgadas y costuras débiles, en <strong>Textishop</strong> rescatamos la tradición textil de San Cristóbal combinando maquinaria industrial de punta con insumos de primera.
+                    </p>
+
+                    <div class="d-flex flex-column gap-4">
+                        <div class="d-flex gap-3">
+                            <div class="trust-icon" style="background-color: var(--bg-pastel-yellow); color: #7A6008;">
+                                <i class="bi bi-layers-fill"></i>
+                            </div>
+                            <div>
+                                <h5 class="fw-bold mb-1">Costuras Triple Reforzadas</h5>
+                                <p class="text-muted small mb-0">Hilos de poliéster de alta tenacidad y remaches metálicos inoxidables diseñados para resistir el uso diario y el trabajo pesado (especialmente en nuestra línea de caballeros).</p>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-3">
+                            <div class="trust-icon" style="background-color: var(--bg-pastel-green); color: #3A5A40;">
+                                <i class="bi bi-droplet-half"></i>
+                            </div>
+                            <div>
+                                <h5 class="fw-bold mb-1">Procesos de Lavado Duraderos</h5>
+                                <p class="text-muted small mb-0">Tintes índigo y reactivos fijados industrialmente en lavandería especializada: no destiñen, no manchan y mantienen la intensidad del color tras decenas de lavadas.</p>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-3">
+                            <div class="trust-icon" style="background-color: var(--bg-pastel-red); color: #9E3B39;">
+                                <i class="bi bi-rulers"></i>
+                            </div>
+                            <div>
+                                <h5 class="fw-bold mb-1">Patronaje Anatómico</h5>
+                                <p class="text-muted small mb-0">Moldes desarrollados con ingeniería colombiana específicamente para realzar la silueta latina, moldeando cintura y cadera sin apretar ni tallar.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECCIÓN 6: ZONA MAYORISTA Y EMPRENDEDORES
+         ========================================================================== -->
+    <section id="zona-mayorista" class="py-5">
+        <div class="container">
+            <div class="wholesale-section">
+                <div class="row align-items-center g-4 g-lg-5">
+                    <!-- Columna Izquierda: Tabla de Escalas de Descuento -->
+                    <div class="col-lg-7">
+                        <span class="badge fw-bold px-3 py-2 mb-3" style="background-color: var(--brand-copper); color: #4A3B09;">
+                            🏭 DIRECTO DE PLANTA SAN CRISTÓBAL (SIN INTERMEDIARIOS)
+                        </span>
+                        <h2 class="h1 fw-bold mb-3" style="color: var(--brand-indigo);">
+                            Multiplica tu inversión vendiendo Jeans de Alta Rotación a Precio de Fábrica.
+                        </h2>
+                        <p class="text-muted mb-4">
+                            Abastecemos boutiques y revendedores en Caracas, Valencia, Maracaibo, Barquisimeto y todo el país con reposición garantizada y surtido libre.
+                        </p>
+
+                        <!-- Escalas de Descuento -->
+                        <div class="row g-3">
+                            <!-- Nivel 1 -->
+                            <div class="col-md-4">
+                                <div class="tier-card">
+                                    <div class="small text-uppercase fw-bold mb-1" style="color: #588157;">Nivel Emprendedor</div>
+                                    <div class="h3 fw-bold mb-1" style="color: var(--brand-indigo);">25% OFF</div>
+                                    <div class="small text-muted mb-3">6 a 11 unidades surtidas</div>
+                                    <p class="small text-muted mb-0">
+                                        Puedes combinar modelos y tallas de dama y caballero libremente.
+                                    </p>
+                                </div>
+                            </div>
+                            <!-- Nivel 2 -->
+                            <div class="col-md-4">
+                                <div class="tier-card featured">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <span class="small text-uppercase fw-bold" style="color: #7A6008;">Nivel Boutique</span>
+                                        <span class="badge" style="font-size: 0.65rem; background-color: var(--brand-red); color: #FFFFFF;">POPULAR</span>
+                                    </div>
+                                    <div class="h3 fw-bold mb-1" style="color: var(--brand-indigo);">35% OFF</div>
+                                    <div class="small text-muted mb-3">12 a 24 unidades surtidas</div>
+                                    <p class="small text-muted mb-0">
+                                        Máximo margen de ganancia + <strong>Etiquetado personalizado opcional</strong> con tu marca.
+                                    </p>
+                                </div>
+                            </div>
+                            <!-- Nivel 3 -->
+                            <div class="col-md-4">
+                                <div class="tier-card">
+                                    <div class="small text-uppercase fw-bold mb-1" style="color: #9E3B39;">Nivel Distribuidor</div>
+                                    <div class="h3 fw-bold mb-1" style="color: var(--brand-indigo);">Planta</div>
+                                    <div class="small text-muted mb-3">+25 unidades / Bultos</div>
+                                    <p class="small text-muted mb-0">
+                                        Precio especial de planta y prioridad en producción de lotes nuevos.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Columna Derecha: Mini-Cotizador Rápido -->
+                    <div class="col-lg-5">
+                        <div class="wholesale-form-card">
+                            <h4 class="fw-bold mb-1">Cotizador Mayorista Instantáneo</h4>
+                            <p class="small text-muted mb-4">Completa tus datos para recibir el catálogo PDF con precios al mayor y atención prioritaria.</p>
+
+                            <form id="wholesaleForm">
+                                <div class="mb-3">
+                                    <label for="wsName" class="form-label small fw-bold">Tu Nombre o Nombre de tu Tienda *</label>
+                                    <input type="text" class="form-control form-control-lg" id="wsName" placeholder="Ej: Mariana / Boutique Glamour" required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="wsCity" class="form-label small fw-bold">Ciudad / Estado de Destino *</label>
+                                    <input type="text" class="form-control form-control-lg" id="wsCity" placeholder="Ej: Caracas, Valencia, Maracaibo..." required>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label for="wsQty" class="form-label small fw-bold">Cantidad Aproximada a Invertir *</label>
+                                    <select class="form-select form-select-lg" id="wsQty" required>
+                                        <option value="6 a 11 unidades (Nivel Emprendedor - 25% OFF)">6 a 11 unidades (Nivel Emprendedor - 25% OFF)</option>
+                                        <option value="12 a 24 unidades (Nivel Boutique - 35% OFF)" selected>12 a 24 unidades (Nivel Boutique - 35% OFF)</option>
+                                        <option value="+25 unidades / Bultos (Nivel Distribuidor)">+25 unidades / Bultos (Nivel Distribuidor)</option>
+                                    </select>
+                                </div>
+
+                                <button type="submit" class="btn-thumb btn-whatsapp w-100">
+                                    <i class="bi bi-whatsapp fs-5"></i>
+                                    <span>Descargar Lista de Precios Mayorista y Hablar con Asesor</span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECCIÓN 7: PRUEBA SOCIAL (CLIENTES REALES EN TODA VENEZUELA)
+         ========================================================================== -->
+    <section class="py-5 bg-white border-top">
+        <div class="container">
+            <div class="text-center max-w-700 mx-auto mb-5">
+                <span class="text-uppercase fw-bold small" style="color: #588157; letter-spacing: 1.5px;">Resultados Comprobados</span>
+                <h2 class="h1 fw-bold mt-1">Clientes Reales en Toda Venezuela</h2>
+                <p class="text-muted">Desde compradores en San Cristóbal hasta dueños de boutiques en todo el país.</p>
+            </div>
+
+            <div class="row g-4 align-items-center">
+                <!-- Capturas simuladas reales de conversaciones de WhatsApp -->
+                <div class="col-lg-5">
+                    <div class="wa-chat-mockup">
+                        <div class="wa-chat-header">
+                            <div class="rounded-circle bg-white d-flex align-items-center justify-content-center fw-bold" style="width:36px;height:36px; color: var(--brand-indigo);">MF</div>
+                            <div>
+                                <div class="fw-bold small">María Fernanda (Boutique CCS)</div>
+                                <div style="font-size: 0.7rem; opacity: 0.9;">en línea</div>
+                            </div>
+                        </div>
+                        <div class="p-3">
+                            <div class="wa-bubble-in">
+                                ¡Hola equipo Textishop! Me acaba de llegar la caja por Zoom aquí a Chacao 🙌
+                            </div>
+                            <div class="wa-bubble-in">
+                                Qué espectáculo la tela de los Levanta Cola, súper gruesa y el corte impecable. Ya publiqué estados y vendí 5 hoy mismo 😍
+                            </div>
+                            <div class="wa-bubble-out">
+                                ¡Qué alegría María! Gracias por confiar en nuestra fábrica en Táchira. Cuando quieras te apartamos la reposición 🚀👖
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonios Destacados -->
+                <div class="col-lg-7">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="p-4 rounded-4 border h-100" style="background-color: var(--bg-pastel-yellow);">
+                                <div class="mb-2" style="color: #E5B822;">
+                                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                </div>
+                                <p class="fst-italic mb-3" style="color: var(--text-main);">
+                                    "Pedí una docena para mi tienda y se vendieron en 3 días. La calidad de la tela nada que envidiarle a marcas importadas."
+                                </p>
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold small" style="width:38px;height:38px; background-color: var(--brand-green); color: #264027;">MF</div>
+                                    <div>
+                                        <div class="fw-bold small">María F.</div>
+                                        <div class="text-muted" style="font-size: 0.78rem;">Caracas • Compra Mayorista</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="p-4 rounded-4 border h-100" style="background-color: var(--bg-pastel-green);">
+                                <div class="mb-2" style="color: #E5B822;">
+                                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                </div>
+                                <p class="fst-italic mb-3" style="color: var(--text-main);">
+                                    "Excelente horma en los pantalones de caballero, la tela es gruesa y resistente. Fui a la tienda en Barrio Obrero y me atendieron súper rápido."
+                                </p>
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold small" style="width:38px;height:38px; background-color: var(--brand-copper); color: #4A3B09;">CM</div>
+                                    <div>
+                                        <div class="fw-bold small">Carlos M.</div>
+                                        <div class="text-muted" style="font-size: 0.78rem;">San Cristóbal • Compra en Tienda</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECCIÓN 8: PREGUNTAS FRECUENTES (FAQ - ELIMINANDO EL ÚLTIMO FRENO)
+         ========================================================================== -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="text-center mb-4">
+                        <span class="text-uppercase fw-bold small" style="color: #9E3B39; letter-spacing: 1.5px;">Resolvemos tus dudas</span>
+                        <h2 class="h2 fw-bold mt-1">Preguntas Frecuentes</h2>
+                    </div>
+
+                    <div class="accordion rounded-4 overflow-hidden shadow-sm border" id="faqAccordion">
+                        <!-- Pregunta 1 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    1. ¿Cómo sé cuál es mi talla exacta si compro desde otro estado?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted">
+                                    En cada modelo de nuestro catálogo encontrarás el botón <strong>"Ver medidas exactas en cm"</strong> con el contorno de cintura, cadera y largo real de la prenda. Además, al escribirnos por WhatsApp, una asesora te ayuda verificando tus medidas por video o foto antes de despachar, y cuentas con nuestra <strong>Garantía de Calce</strong>.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pregunta 2 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    2. ¿En qué parte de San Cristóbal están ubicados?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted">
+                                    Nuestro Showroom y punto de entrega directo está ubicado en <strong>Barrio Obrero, Carrera 20 entre Calles 10 y 11, San Cristóbal, Estado Táchira</strong> (a dos cuadras de la Plaza Los Mangos). Atendemos en horario corrido de Lunes a Sábado de 9:00 AM a 6:00 PM.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pregunta 3 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    3. ¿Cuánto tarda en llegar un envío nacional?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted">
+                                    Despachamos el mismo día hábil si confirmas tu pedido antes de las 2:00 PM. Los envíos vía <strong>Zoom, MRW y Tealca</strong> tardan entre <strong>24 y 48 horas hábiles</strong> a ciudades principales (Caracas, Valencia, Maracaibo, Barquisimeto, Maracay) y hasta 72 horas a zonas remotas.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pregunta 4 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                    4. ¿Puedo surtir tallas y modelos distintos en la compra al mayor?
+                                </button>
+                            </h2>
+                            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted">
+                                    ¡Sí, tienes libertad total! A partir de <strong>6 piezas</strong> puedes combinar modelos de dama (Levanta Cola, Mom, Wide Leg) y caballero (Clásico, Slim) en las tallas exactas que tu clientela te pida, sin obligarte a llevar curvas cerradas.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pregunta 5 -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                                    5. ¿Cuáles son los métodos de pago?
+                                </button>
+                            </h2>
+                            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted">
+                                    Aceptamos <strong>Pago Móvil</strong> (tasa BCV del día), <strong>Transferencias Bancarias Nacionales</strong> (Banesco, Mercantil, Venezuela), <strong>Zelle</strong>, <strong>Binance Pay (USDT)</strong>, <strong>Pesos Colombianos (COP)</strong> vía Bancolombia/Nequi o efectivo en tienda.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECCIÓN 9: FOOTER LOGÍSTICO Y MAPA (TONOS PASTELES SIN NEGRO)
+         ========================================================================== -->
+    <footer class="footer-pastel pt-5 pb-4">
+        <div class="container">
+            <div class="row g-4 pb-4 border-bottom" style="border-color: var(--border-light) !important;">
+                <!-- Columna Marca -->
+                <div class="col-lg-4">
+                    <div class="mb-3">
+                        <div class="d-inline-block bg-white rounded-3 px-3 py-2 border" style="border-color: var(--border-light) !important;">
+                            <svg width="195" height="46" viewBox="0 0 285 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <g transform="translate(2, 3)">
+                                    <path d="M31 2L56 16.5V45.5L31 60L6 45.5V16.5L31 2Z" fill="#4A6B53" stroke="#4A6B53" stroke-width="4" stroke-linejoin="round"/>
+                                    <path d="M31 9L49 19.5L31 30L13 19.5L31 9Z" fill="#FCE883"/>
+                                    <path d="M31 9L38 13L20 23.5L13 19.5L31 9Z" fill="#F4D35E"/>
+                                    <path d="M12 27.5C18 31 24 34.5 26.5 36.5C27.5 37.5 27.5 44 26.5 45.5C21 42.5 14 38.5 12 36.5C11 35 11 29 12 27.5Z" fill="#B5E48C"/>
+                                    <path d="M12 27.5C15 29.2 18 31 19.5 32V41C16 39 13 37.2 12 36.5C11 35 11 29 12 27.5Z" fill="#99D98C"/>
+                                    <path d="M50 27.5C44 31 38 34.5 35.5 36.5C34.5 37.5 34.5 44 35.5 45.5C41 42.5 48 38.5 50 36.5C51 35 51 29 50 27.5Z" fill="#F4978E"/>
+                                </g>
+                                <g fill="#3A5A40">
+                                    <path d="M74 22H94V27H86.8V47H81.2V27H74V22Z"/>
+                                    <path d="M105.5 27.5C111.5 27.5 115.5 31.5 115.5 37.2V39H100.8C101.4 41.6 103.5 43 106.5 43C108.8 43 110.6 42 111.8 40.5L115.2 43.5C113.2 46 110 47.4 106.2 47.4C99.8 47.4 95.3 43.1 95.3 37.4C95.3 31.6 99.7 27.5 105.5 27.5ZM100.9 35.3H110.1C109.6 32.9 107.9 31.6 105.5 31.6C103.1 31.6 101.4 33 100.9 35.3Z"/>
+                                    <path d="M118 22H124.5L130.5 30.8L136.5 22H143L133.8 34.3L143.5 47H137L130.5 37.8L124 47H117.5L127.2 34.3L118 22Z"/>
+                                    <path d="M144.5 22H164.5V27H157.3V47H151.7V27H144.5V22Z"/>
+                                    <path d="M167.5 22H173.2V47H167.5V22Z"/>
+                                    <path d="M187.5 21.6C192.2 21.6 195.8 23.6 197.6 26.8L193.1 29.6C191.9 27.5 190 26.5 187.4 26.5C184.7 26.5 183.1 27.6 183.1 29.2C183.1 31 184.8 31.7 188.6 32.6C194.2 33.9 198 35.8 198 40.3C198 44.8 193.9 47.5 187.7 47.5C182.1 47.5 178 45.1 176.2 41.4L180.8 38.6C182.1 41.2 184.5 42.6 187.8 42.6C190.8 42.6 192.4 41.5 192.4 39.8C192.4 38 190.7 37.3 186.8 36.4C181.4 35.1 177.5 33.2 177.5 28.9C177.5 24.4 181.6 21.6 187.5 21.6Z"/>
+                                    <path d="M201.5 22H207.2V31.8H217.8V22H223.5V47H217.8V36.8H207.2V47H201.5V22Z"/>
+                                    <path d="M239.5 21.6C247.1 21.6 252.5 27.1 252.5 34.5C252.5 41.9 247.1 47.4 239.5 47.4C231.9 47.4 226.5 41.9 226.5 34.5C226.5 27.1 231.9 21.6 239.5 21.6ZM239.5 26.7C235 26.7 232.2 30 232.2 34.5C232.2 39 235 42.3 239.5 42.3C244 42.3 246.8 39 246.8 34.5C246.8 30 244 26.7 239.5 26.7Z"/>
+                                    <path d="M256.5 22H266.5C272.5 22 276.5 25.4 276.5 30.6C276.5 35.8 272.5 39.2 266.5 39.2H262.2V47H256.5V22ZM262.2 26.9V34.3H266.2C269.1 34.3 270.8 32.9 270.8 30.6C270.8 28.3 269.1 26.9 266.2 26.9H262.2Z"/>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+                    <p class="small text-muted mb-3">
+                        Fabricantes directos de jeans en San Cristóbal, Estado Táchira. Calidad de exportación al detal y al mayor con envíos seguros a toda Venezuela.
+                    </p>
+                    <div class="d-flex gap-3">
+                        <a href="https://instagram.com/textishop" target="_blank" rel="noopener noreferrer" class="btn btn-sm rounded-pill px-3 fw-bold" style="background-color: var(--bg-pastel-red); color: #8C3B39; border: 1px solid rgba(242, 132, 130, 0.5);">
+                            <i class="bi bi-instagram me-1"></i> @textishop
+                        </a>
+                        <a href="https://wa.me/584127642259" target="_blank" rel="noopener noreferrer" class="btn btn-success btn-sm rounded-pill px-3 fw-bold">
+                            <i class="bi bi-whatsapp me-1"></i> +58 412-7642259
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Columna Dirección y Horario -->
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3">Showroom y Planta</h5>
+                    <ul class="list-unstyled small text-muted d-flex flex-column gap-2">
+                        <li><i class="bi bi-geo-alt-fill me-2" style="color: #9E3B39;"></i> Barrio Obrero, Carrera 20 entre Calles 10 y 11, San Cristóbal, Estado Táchira, Venezuela.</li>
+                        <li><i class="bi bi-clock-fill me-2" style="color: #588157;"></i> Lunes a Sábado: 9:00 AM – 6:00 PM (Horario Corrido).</li>
+                        <li><i class="bi bi-telephone-fill me-2" style="color: #7A6008;"></i> Atención Directa: +58 412-7642259</li>
+                        <li><i class="bi bi-tiktok me-2" style="color: #588157;"></i> TikTok / Instagram: @textishop</li>
+                    </ul>
+                </div>
+
+                <!-- Columna Mapa Interactivo Google Maps -->
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3">Ubicación San Cristóbal</h5>
+                    <div class="rounded-4 overflow-hidden border shadow-sm" style="height: 170px; border-color: var(--border-light) !important;">
+                        <iframe 
+                            title="Mapa Ubicación Textishop San Cristóbal"
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15813.063190441625!2d-72.2269967!3d7.7615799!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e666ca3e3b4c57b%3A0x6b2f6c7a7c8b8b0!2sBarrio%20Obrero%2C%20San%20Crist%C3%B3bal%2C%20T%C3%A1chira!5e0!3m2!1ses!2sve!4v1700000000000!5m2!1ses!2sve" 
+                            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-3 d-flex flex-column flex-sm-row justify-content-between align-items-center small text-muted">
+                <div>© 2026 Textishop Táchira. Todos los derechos reservados.</div>
+                <div>Hecho en Venezuela 🇻🇪 • Envíos Nacionales</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================================================
+         GLOBOS FLOTANTES PERSISTENTES: INSTAGRAM (@textishop) Y WHATSAPP (+584127642259)
+         ========================================================================== -->
+    <div class="floating-social-dock" aria-label="Contacto rápido redes sociales">
+        <!-- Globo Instagram -->
+        <a href="https://instagram.com/textishop" target="_blank" rel="noopener noreferrer" 
+           class="float-btn float-instagram" aria-label="Síguenos en Instagram @textishop"
+           onclick="trackEvent('Click_Globo_Instagram')">
+            <span class="float-tooltip">Síguenos @textishop</span>
+            <i class="bi bi-instagram"></i>
+        </a>
+
+        <!-- Globo WhatsApp -->
+        <a href="https://wa.me/584127642259?text=%C2%A1Hola%20Textishop!%20Vengo%20de%20su%20p%C3%A1gina%20web%20y%20quiero%20informaci%C3%B3n." 
+           target="_blank" rel="noopener noreferrer" 
+           class="float-btn float-whatsapp" aria-label="Chatear por WhatsApp con Textishop"
+           onclick="trackEvent('Click_Globo_WhatsApp')">
+            <span class="float-tooltip">Chat Directo WhatsApp</span>
+            <i class="bi bi-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- ==========================================================================
+         MODAL 1: VIDEO TEST DE HORMA EN MOVIMIENTO
+         ========================================================================== -->
+    <div class="modal fade" id="hormaVideoModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4 border-0 shadow-lg">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold">🎥 Test de Horma: <span id="hormaModalTitle"></span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <div class="horma-stage mb-3">
+                        <img id="hormaModalImg" src="" alt="Demostración de calce en movimiento">
+                        <div class="position-absolute top-0 start-0 m-2 badge bg-danger">
+                            <i class="bi bi-record-circle"></i> TEST EN VIVO • 10s
+                        </div>
+                    </div>
+                    <p id="hormaModalDesc" class="small text-muted mb-0"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         MODAL 2: APARTADO LOCAL 24H EN SAN CRISTÓBAL
+         ========================================================================== -->
+    <div class="modal fade" id="localReserveModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4 border-0 shadow">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold">📍 Apartado en Tienda (San Cristóbal)</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="small text-muted mb-3">
+                        Te guardamos el modelo <strong id="localProductName" class="text-dark"></strong> en talla <strong id="localProductSize" class="text-dark"></strong> por <strong>24 horas</strong> en nuestro showroom de Barrio Obrero para que te lo pruebes sin compromiso.
+                    </p>
+                    <form id="localReserveForm">
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Tu Nombre Completo *</label>
+                            <input type="text" class="form-control" id="localClientName" placeholder="Ej: Andrea Pérez" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Tu Teléfono / WhatsApp *</label>
+                            <input type="tel" class="form-control" id="localClientPhone" placeholder="Ej: 0414-1234567" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label small fw-bold">Hora Estimada de Visita *</label>
+                            <select class="form-select" id="localVisitTime" required>
+                                <option value="Hoy en la mañana (9:00 AM - 12:00 PM)">Hoy en la mañana (9:00 AM - 12:00 PM)</option>
+                                <option value="Hoy en la tarde (2:00 PM - 6:00 PM)" selected>Hoy en la tarde (2:00 PM - 6:00 PM)</option>
+                                <option value="Mañana en el transcurso del día">Mañana en el transcurso del día</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-thumb btn-brand-primary w-100">
+                            <i class="bi bi-calendar-check"></i>
+                            <span>Confirmar Apartado por WhatsApp</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        /* ==========================================================================
+           BASE DE DATOS DE PRODUCTOS (STOCK REAL TEXTISHOP)
+           ========================================================================== */
+        const WHATSAPP_NUMBER = "584127642259";
+
+        const products = [
+            {
+                id: "andes-pushup",
+                name: "Jean Andes Levanta Cola",
+                category: "dama-levantacola",
+                categoryLabel: "Damas Levanta Cola",
+                price: "$24",
+                urgency: "Lote Limitado: Quedan 4 unidades en talla 28",
+                fabric: "Denim 12 oz (98% Algodón, 2% Elastano - Stretch medio)",
+                rise: "Tiro Alto Anatómico (Moldea cintura)",
+                sizes: ["26", "28", "30", "32", "34", "36"],
+                defaultSize: "28",
+                images: [
+                    "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=700&q=85",
+                    "https://images.unsplash.com/photo-1582418702059-97ebafb35d09?auto=format&fit=crop&w=700&q=85",
+                    "https://images.unsplash.com/photo-1582552938357-32b906df40cb?auto=format&fit=crop&w=700&q=85"
+                ],
+                hormaDesc: "Pinzas traseras estratégicas y pretina anatómica de 3 botones en tela denim que realzan la silueta latina sin apretar.",
+                measurements: [
+                    { size: "26", waist: "64-67 cm", hip: "88-92 cm", length: "98 cm" },
+                    { size: "28", waist: "68-71 cm", hip: "93-97 cm", length: "99 cm" },
+                    { size: "30", waist: "72-75 cm", hip: "98-102 cm", length: "100 cm" },
+                    { size: "32", waist: "76-80 cm", hip: "103-107 cm", length: "101 cm" },
+                    { size: "34", waist: "81-85 cm", hip: "108-112 cm", length: "102 cm" },
+                    { size: "36", waist: "86-90 cm", hip: "113-118 cm", length: "102 cm" }
+                ]
+            },
+            {
+                id: "paramillo-wide",
+                name: "Jean Paramillo Bota Ancha / Mom",
+                category: "dama-wide",
+                categoryLabel: "Damas Bota Ancha / Mom",
+                price: "$26",
+                urgency: "Lote Limitado: Quedan 3 unidades en talla 30",
+                fabric: "Denim Rígido Premium 13 oz (100% Algodón)",
+                rise: "Tiro Súper Alto",
+                sizes: ["26", "28", "30", "32", "34", "36"],
+                defaultSize: "30",
+                images: [
+                    "https://images.unsplash.com/photo-1584370848010-d7fe6bc767ec?auto=format&fit=crop&w=700&q=85",
+                    "https://images.unsplash.com/photo-1604176354204-9268737828e4?auto=format&fit=crop&w=700&q=85",
+                    "https://images.unsplash.com/photo-1582418702059-97ebafb35d09?auto=format&fit=crop&w=700&q=85"
+                ],
+                hormaDesc: "Caída fluida y estructurada en tela denim 13 oz que alarga visualmente las piernas con total comodidad al sentarse.",
+                measurements: [
+                    { size: "26", waist: "65 cm", hip: "92 cm", length: "104 cm" },
+                    { size: "28", waist: "69 cm", hip: "96 cm", length: "105 cm" },
+                    { size: "30", waist: "73 cm", hip: "100 cm", length: "106 cm" },
+                    { size: "32", waist: "77 cm", hip: "104 cm", length: "106 cm" },
+                    { size: "34", waist: "82 cm", hip: "109 cm", length: "107 cm" },
+                    { size: "36", waist: "87 cm", hip: "114 cm", length: "107 cm" }
+                ]
+            },
+            {
+                id: "tachira-recto",
+                name: "Jean Táchira Clásico Recto",
+                category: "caballero-clasico",
+                categoryLabel: "Caballeros Clásico / Recto",
+                price: "$25",
+                urgency: "Lote Limitado: Quedan 5 unidades en talla 32",
+                fabric: "Denim Pesado 14 oz (100% Algodón - Triple Costura)",
+                rise: "Tiro Medio Tradicional",
+                sizes: ["28", "30", "32", "34", "36", "38"],
+                defaultSize: "32",
+                images: [
+                    "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=700&q=85",
+                    "https://images.unsplash.com/photo-1555689502-c4b22d76c56f?auto=format&fit=crop&w=700&q=85",
+                    "https://images.unsplash.com/photo-1582552938357-32b906df40cb?auto=format&fit=crop&w=700&q=85"
+                ],
+                hormaDesc: "Corte recto clásico en denim 14 oz con bolsillos profundos reforzados, ideal para uso diario o trabajo exigente.",
+                measurements: [
+                    { size: "28", waist: "74 cm", hip: "94 cm", length: "104 cm" },
+                    { size: "30", waist: "79 cm", hip: "98 cm", length: "105 cm" },
+                    { size: "32", waist: "84 cm", hip: "103 cm", length: "106 cm" },
+                    { size: "34", waist: "89 cm", hip: "108 cm", length: "107 cm" },
+                    { size: "36", waist: "94 cm", hip: "113 cm", length: "108 cm" },
+                    { size: "38", waist: "99 cm", hip: "118 cm", length: "108 cm" }
+                ]
+            },
+            {
+                id: "merida-slim",
+                name: "Jean Urbano Stretch / Slim Fit",
+                category: "caballero-slim",
+                categoryLabel: "Caballeros Stretch / Slim",
+                price: "$25",
+                urgency: "Lote Limitado: Quedan 4 unidades en talla 30",
+                fabric: "Denim 12.5 oz (98% Algodón, 2% Elastano Confort)",
+                rise: "Tiro Medio Moderno",
+                sizes: ["28", "30", "32", "34", "36", "38"],
+                defaultSize: "30",
+                images: [
+                    "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=700&q=85",
+                    "https://images.unsplash.com/photo-1555689502-c4b22d76c56f?auto=format&fit=crop&w=700&q=85",
+                    "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=700&q=85"
+                ],
+                hormaDesc: "Ajuste moderno entallado en pierna sobre tela denim stretch sin perder movilidad gracias a su recuperación rápida.",
+                measurements: [
+                    { size: "28", waist: "73-75 cm", hip: "92 cm", length: "102 cm" },
+                    { size: "30", waist: "78-80 cm", hip: "96 cm", length: "103 cm" },
+                    { size: "32", waist: "83-85 cm", hip: "101 cm", length: "104 cm" },
+                    { size: "34", waist: "88-90 cm", hip: "106 cm", length: "105 cm" },
+                    { size: "36", waist: "93-95 cm", hip: "111 cm", length: "106 cm" },
+                    { size: "38", waist: "98-100 cm", hip: "116 cm", length: "106 cm" }
+                ]
+            }
+        ];
+
+        // Estado de talla seleccionada por producto
+        const selectedSizes = {};
+        products.forEach(p => { selectedSizes[p.id] = p.defaultSize; });
+
+        /* ==========================================================================
+           RENDERIZADO DINÁMICO DEL CATÁLOGO
+           ========================================================================== */
+        function renderCatalog(filter = "todos") {
+            const grid = document.getElementById("catalogGrid");
+            grid.innerHTML = "";
+
+            const filtered = filter === "todos" 
+                ? products 
+                : products.filter(p => p.category === filter);
+
+            filtered.forEach(product => {
+                const currentSize = selectedSizes[product.id];
+                const col = document.createElement("div");
+                col.className = "col-12 col-md-6 col-lg-6";
+
+                // Generar filas de tabla de medidas en cm
+                const measureRows = product.measurements.map(m => `
+                    <tr>
+                        <td class="fw-bold">${m.size}</td>
+                        <td>${m.waist}</td>
+                        <td>${m.hip}</td>
+                        <td>${m.length}</td>
+                    </tr>
+                `).join("");
+
+                col.innerHTML = `
+                    <article class="product-card">
+                        <!-- Galería + Test de Horma -->
+                        <div class="product-media-box">
+                            <img id="mainImg-${product.id}" src="${product.images[0]}" 
+                                 onerror="this.src='https://placehold.co/700x850/0F233C/FFFFFF?text=${encodeURIComponent(product.name)}'"
+                                 class="product-main-img" alt="${product.name}" loading="lazy">
+                            
+                            <!-- Miniaturas (Frente, Espalda, Detalle) -->
+                            <div class="gallery-thumbs">
+                                ${product.images.map((img, idx) => `
+                                    <button type="button" class="thumb-btn ${idx === 0 ? 'active' : ''}" 
+                                            onclick="changeProductImage('${product.id}', '${img}', this)"
+                                            aria-label="Vista ${idx + 1}">
+                                        <img src="${img}" alt="Vista ${idx + 1}">
+                                    </button>
+                                `).join("")}
+                            </div>
+
+                            <!-- Botón Video Test de Horma -->
+                            <button type="button" class="btn-horma-video" onclick="openHormaVideo('${product.id}')">
+                                <i class="bi bi-play-circle-fill text-warning"></i>
+                                <span>► Ver en movimiento</span>
+                            </button>
+                        </div>
+
+                        <!-- Cuerpo de la Tarjeta -->
+                        <div class="p-3 p-sm-4 d-flex flex-column flex-grow-1">
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                                <div>
+                                    <span class="small text-muted fw-semibold">${product.categoryLabel}</span>
+                                    <h3 class="h5 fw-bold mb-0">${product.name}</h3>
+                                </div>
+                                <div class="text-end">
+                                    <span class="h4 fw-bold mb-0" style="color: var(--brand-indigo);">${product.price}</span>
+                                    <div class="text-muted" style="font-size: 0.72rem;">Detal</div>
+                                </div>
+                            </div>
+
+                            <!-- Etiqueta Urgencia Real -->
+                            <div class="mb-3">
+                                <span class="urgency-badge">
+                                    <span class="pulse-dot"></span>
+                                    ${product.urgency}
+                                </span>
+                            </div>
+
+                            <!-- Ficha Técnica Rápida -->
+                            <div class="specs-box mb-3">
+                                <div class="mb-1"><strong>Tela:</strong> ${product.fabric}</div>
+                                <div><strong>Tiro:</strong> ${product.rise}</div>
+                            </div>
+
+                            <!-- Selector de Talla + Guía en cm -->
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="small fw-bold">Selecciona tu talla: <span id="sizeLabel-${product.id}" class="text-primary">${currentSize}</span></span>
+                                    <a class="small text-decoration-underline fw-semibold" style="color: var(--brand-copper-hover); cursor: pointer;" 
+                                       data-bs-toggle="collapse" href="#measures-${product.id}" role="button" aria-expanded="false">
+                                        📏 Ver medidas exactas en cm
+                                    </a>
+                                </div>
+
+                                <div class="size-grid">
+                                    ${product.sizes.map(sz => `
+                                        <button type="button" 
+                                                class="size-btn ${sz === currentSize ? 'selected' : ''}" 
+                                                onclick="selectSize('${product.id}', '${sz}', this)">
+                                            ${sz}
+                                        </button>
+                                    `).join("")}
+                                </div>
+
+                                <!-- Tabla Desplegable de Medidas -->
+                                <div class="collapse mt-2" id="measures-${product.id}">
+                                    <div class="table-responsive rounded-3 border bg-light p-2">
+                                        <table class="table table-sm table-borderless mb-0 text-center" style="font-size: 0.78rem;">
+                                            <thead class="border-bottom">
+                                                <tr>
+                                                    <th>Talla</th>
+                                                    <th>Cintura</th>
+                                                    <th>Cadera</th>
+                                                    <th>Largo</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>${measureRows}</tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Botón Conversión Híbrida WhatsApp -->
+                            <div class="mt-auto pt-2">
+                                <button type="button" class="btn-thumb btn-whatsapp w-100 mb-2" onclick="reserveOnWhatsApp('${product.id}')">
+                                    <i class="bi bi-whatsapp fs-5"></i>
+                                    <span>Reservar mi talla por WhatsApp</span>
+                                </button>
+
+                                <!-- Opción Local San Cristóbal -->
+                                <div class="text-center">
+                                    <button type="button" class="btn btn-link btn-sm text-decoration-none p-1" 
+                                            style="color: var(--brand-indigo); font-size: 0.82rem; font-weight: 600;"
+                                            onclick="openLocalReserve('${product.id}')">
+                                        📍 ¿Estás en San Cristóbal? Apártalo por 24h para probártelo en tienda
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                `;
+                grid.appendChild(col);
+            });
+        }
+
+        /* ==========================================================================
+           INTERACCIONES DE PRODUCTO
+           ========================================================================== */
+        function changeProductImage(productId, imgUrl, btnElement) {
+            const mainImg = document.getElementById(`mainImg-${productId}`);
+            if (mainImg) mainImg.src = imgUrl;
+
+            const parent = btnElement.parentElement;
+            parent.querySelectorAll(".thumb-btn").forEach(b => b.classList.remove("active"));
+            btnElement.classList.add("active");
+        }
+
+        function selectSize(productId, size, btnElement) {
+            selectedSizes[productId] = size;
+            document.getElementById(`sizeLabel-${productId}`).textContent = size;
+
+            const parent = btnElement.parentElement;
+            parent.querySelectorAll(".size-btn").forEach(b => b.classList.remove("selected"));
+            btnElement.classList.add("selected");
+        }
+
+        function reserveOnWhatsApp(productId) {
+            const product = products.find(p => p.id === productId);
+            const size = selectedSizes[productId];
+            trackEvent("Reservar_WhatsApp_Detal", { modelo: product.name, talla: size });
+
+            const message = `¡Hola! Vengo de la web. Quiero reservar el modelo ${product.name} en talla ${size}. ¿Me confirman disponibilidad y datos de pago?`;
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(url, "_blank", "noopener,noreferrer");
+        }
+
+        /* ==========================================================================
+           MODAL VIDEO TEST DE HORMA
+           ========================================================================== */
+        function openHormaVideo(productId) {
+            const product = products.find(p => p.id === productId);
+            document.getElementById("hormaModalTitle").textContent = product.name;
+            document.getElementById("hormaModalImg").src = product.images[0];
+            document.getElementById("hormaModalDesc").textContent = product.hormaDesc;
+            trackEvent("Ver_Test_Horma", { modelo: product.name });
+
+            const modal = new bootstrap.Modal(document.getElementById("hormaVideoModal"));
+            modal.show();
+        }
+
+        /* ==========================================================================
+           MODAL APARTADO LOCAL 24H EN SAN CRISTÓBAL
+           ========================================================================== */
+        let currentLocalProduct = null;
+
+        function openLocalReserve(productId) {
+            const product = products.find(p => p.id === productId);
+            const size = selectedSizes[productId];
+            currentLocalProduct = { name: product.name, size: size };
+
+            document.getElementById("localProductName").textContent = product.name;
+            document.getElementById("localProductSize").textContent = size;
+
+            const modal = new bootstrap.Modal(document.getElementById("localReserveModal"));
+            modal.show();
+        }
+
+        document.getElementById("localReserveForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            const clientName = document.getElementById("localClientName").value.trim();
+            const clientPhone = document.getElementById("localClientPhone").value.trim();
+            const visitTime = document.getElementById("localVisitTime").value;
+
+            trackEvent("Apartado_Tienda_SanCristobal", currentLocalProduct);
+
+            const msg = `¡Hola Textishop San Cristóbal! Quiero apartar por 24h en tienda:\n• Modelo: ${currentLocalProduct.name}\n• Talla: ${currentLocalProduct.size}\n• Nombre: ${clientName}\n• Teléfono: ${clientPhone}\n• Hora estimada de visita: ${visitTime}`;
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+            window.open(url, "_blank", "noopener,noreferrer");
+        });
+
+        /* ==========================================================================
+           FORMULARIO COTIZADOR MAYORISTA
+           ========================================================================== */
+        document.getElementById("wholesaleForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            const name = document.getElementById("wsName").value.trim();
+            const city = document.getElementById("wsCity").value.trim();
+            const qty = document.getElementById("wsQty").value;
+
+            trackEvent("Cotizar_Mayorista", { ciudad: city, cantidad: qty });
+
+            const msg = `¡Hola Textishop! Vengo de la web y quiero recibir la Lista de Precios Mayorista.\n• Nombre / Tienda: ${name}\n• Ciudad / Estado: ${city}\n• Cantidad estimada: ${qty}`;
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+            window.open(url, "_blank", "noopener,noreferrer");
+        });
+
+        /* ==========================================================================
+           FILTROS DE CATÁLOGO Y ANALÍTICA (PIXEL READY)
+           ========================================================================== */
+        document.querySelectorAll(".filter-pill").forEach(btn => {
+            btn.addEventListener("click", function() {
+                document.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
+                this.classList.add("active");
+                renderCatalog(this.dataset.filter);
+            });
+        });
+
+        function trackEvent(eventName, params = {}) {
+            // Preparado para Meta Pixel (fbq) y TikTok Pixel (ttq)
+            if (typeof fbq === "function") {
+                fbq("trackCustom", eventName, params);
+            }
+            if (typeof ttq !== "undefined" && typeof ttq.track === "function") {
+                ttq.track(eventName, params);
+            }
+        }
+
+        // Inicializar catálogo al cargar
+        window.addEventListener("DOMContentLoaded", () => {
+            renderCatalog("todos");
+        });
+    </script>
+</body>
+</html>
